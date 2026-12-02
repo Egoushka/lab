@@ -1,7 +1,5 @@
 name: codeview
 on:
-  push:
-    branches: [main]
   pull_request:
     paths: ["experiments/01-agent-views/codeview/**", ".github/workflows/codeview.yml"]
 permissions:

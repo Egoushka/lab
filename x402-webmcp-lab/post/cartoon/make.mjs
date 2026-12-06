@@ -28,6 +28,7 @@ for (let i = 0; i < N; i++) {
 await browser.close();
 const run = (...a) => execFileSync(ffmpeg, ['-y', '-loglevel', 'error', ...a], { stdio: 'inherit' });
 run('-framerate', String(FPS), '-i', path.join(frames, 'f%04d.png'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '17', '-preset', 'slow', '-movflags', '+faststart', path.join(out, 'demo.mp4'));
+// derive: demo value folded unchanged from the source repo (FOLDED-FROM.md)
 run('-i', path.join(out, 'demo.mp4'), '-vf', 'fps=15,scale=540:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=bayer:bayer_scale=4', path.join(out, 'demo.gif'));
 const pick = [0.8, 2.4, 4.2, 5.6, 6.6, 7.6, 8.4, 9.2, 9.9].map((s) => Math.round(s * FPS));
 run('-framerate', String(FPS), '-i', path.join(frames, 'f%04d.png'), '-vf', `select='${pick.map((n) => `eq(n\\,${n})`).join('+')}',scale=540:-1,tile=3x3:padding=8:color=white`, '-frames:v', '1', '-update', '1', path.join(out, 'frames.png'));

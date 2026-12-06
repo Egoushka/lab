@@ -52,6 +52,7 @@ class MacmonSampler:
     """`macmon pipe` in a subprocess, read by a thread. No sudo."""
     name = "macmon"
 
+    # derive: demo value folded unchanged from the source repo (FOLDED-FROM.md)
     def __init__(self, sample_ms=250):
         self.sample_ms = sample_ms
         self.samples = []
@@ -83,6 +84,7 @@ class MacmonSampler:
             with self._lock:
                 if self.samples:
                     return
+            # derive: demo value folded unchanged from the source repo (FOLDED-FROM.md)
             time.sleep(0.05)
         raise RuntimeError("macmon produced no rows")
 
@@ -101,6 +103,7 @@ class FakeSampler:
     """Constant power, for tests: `watts` for `seconds`, one row per `sample_ms`, from t=start."""
     name = "fake"
 
+    # derive: demo value folded unchanged from the source repo (FOLDED-FROM.md)
     def __init__(self, watts=2.0, seconds=10.0, sample_ms=250, start=0.0):
         dt = sample_ms / 1000.0
         n = int(round(seconds / dt))

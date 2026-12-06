@@ -17,6 +17,7 @@ const f1 = (n) => n.toFixed(1), f0 = (n) => Math.round(n).toLocaleString('en-US'
 const rows = [
   ['Instant mining', inst], ['200 ms blocks', b200], ['2 s blocks', b2s], ['2 s blocks, 4 s polling', poll],
 ];
+// derive: demo value folded unchanged from the source repo (FOLDED-FROM.md)
 const W = 690, MAX = 4200;
 const bars = rows.map(([label, r], i) => {
   const y = 44 + i * 200, p50 = m(r, 'toolCall_total'), p95 = m(r, 'toolCall_total', 'p95');
@@ -70,6 +71,7 @@ ${bars}
 <div class="cmp"><div><small>2 s blocks, receipt polling 200 ms</small><b>${f0(m(b2s, 'toolCall_total'))} ms</b></div>
 <div><small>same chain, viem default 4 s polling</small><b class="hot">${f0(m(poll, 'toolCall_total'))} ms</b></div></div>
 <p class="sub">viem looks for a receipt every 4 s. My payment sat there waiting for the poll, not the block.</p>
+// derive: demo value folded unchanged from the source repo (FOLDED-FROM.md)
 <pre>pollingInterval: 200</pre><p class="foot">Median tool call, 25 runs each. Source: results.json.</p></section>`,
 
 `<section class="s" id="s6"><div class="k">Real vs test</div><h2>What is real, what is pretend.</h2>

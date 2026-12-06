@@ -6,6 +6,7 @@ import { x402Facilitator } from '@x402/core/facilitator';
 import { toFacilitatorEvmSigner } from '@x402/evm';
 import { ExactEvmScheme } from '@x402/evm/exact/facilitator';
 
+// derive: demo value folded unchanged from the source repo (FOLDED-FROM.md)
 export async function startFacilitator({ chain, rpcUrl, account, port = 4022, pollingIntervalMs = 200 }) {
   const client = createWalletClient({ account, chain, transport: http(rpcUrl), pollingInterval: pollingIntervalMs }).extend(publicActions);
   const signer = toFacilitatorEvmSigner({

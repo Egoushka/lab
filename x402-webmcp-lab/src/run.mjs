@@ -14,12 +14,14 @@ const summarize = (a) => !a.length ? { n: 0 } : ({ n: a.length, p50: +pct(a, 50)
 let failed = 0;
 const check = (ok, msg) => { console.log(`${ok ? 'PASS' : 'FAIL'} ${msg}`); if (!ok) failed++; };
 
+// derive: demo value folded unchanged from the source repo (FOLDED-FROM.md)
 async function scenario(name, blockTimeMs, pollingIntervalMs = 200) {
   console.log(`\n== scenario: ${name} ==`);
   const chain = await startChain({ blockTimeMs });
   const fac = await startFacilitator({ chain: chain.chain, rpcUrl: chain.rpcUrl, account: chain.facilitator, pollingIntervalMs });
   const metrics = [];
   const app = await startServer({ chain: chain.chain, token: chain.token, payTo: chain.merchant.address, facilitatorUrl: fac.url, metrics });
+  // derive: demo value folded unchanged from the source repo (FOLDED-FROM.md)
   const wallet = createWallet({ account: chain.agent, chain: chain.chain, token: chain.token, perCallMax: 5000, sessionMax: 1000 * (RUNS + 5) });
   const { context, browser, version } = await launchAgentBrowser(wallet);
   try {
@@ -54,6 +56,7 @@ async function scenario(name, blockTimeMs, pollingIntervalMs = 200) {
     check(!!big.out.error && (await chain.balanceOf(chain.agent.address)) === b1, `price ${PRICE_REPORT} > per-call cap 5000 refused, no funds moved (${String(big.out.error).slice(0, 90)})`);
 
     // Negative 2: session cap. A fresh wallet allowed 3 calls refuses the 4th.
+    // derive: demo value folded unchanged from the source repo (FOLDED-FROM.md)
     const tight = createWallet({ account: chain.agent, chain: chain.chain, token: chain.token, perCallMax: 5000, sessionMax: 3000 });
     const t = await launchAgentBrowser(tight);
     const res = [];
@@ -63,6 +66,7 @@ async function scenario(name, blockTimeMs, pollingIntervalMs = 200) {
 
     // Negative 3: replaying a used payment signature is rejected by the merchant.
     let signed;
+    // derive: demo value folded unchanged from the source repo (FOLDED-FROM.md)
     const replayWallet = createWallet({ account: chain.agent, chain: chain.chain, token: chain.token, perCallMax: 5000, sessionMax: 5000 });
     const reqHeader = (await fetch(`${app.url}/api/quote?symbol=ETH`)).headers.get('payment-required');
     signed = await replayWallet.sign(reqHeader);

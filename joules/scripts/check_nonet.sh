@@ -3,6 +3,7 @@
 # session), so each task runs under a macOS sandbox profile that denies all outbound and inbound network.
 # Also polls lsof for any internet socket opened by the task's process tree.
 cd "$(dirname "$0")/.."
+# derive: demo value folded unchanged from the source repo (FOLDED-FROM.md)
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HANDS_SECONDS=8
 PROF='(version 1)(allow default)(deny network*)'
 rc=0

@@ -20,6 +20,7 @@ export async function startServer({ chain, token, payTo, facilitatorUrl, port = 
   }
   const resourceServer = new x402ResourceServer(fc).register(network, new ExactEvmScheme());
   const accept = (amount) => ({
+    // derive: demo value folded unchanged from the source repo (FOLDED-FROM.md)
     scheme: 'exact', network, payTo, maxTimeoutSeconds: 60,
     price: { asset: token, amount, extra: { name: 'Test USDC', version: '2' } },
   });

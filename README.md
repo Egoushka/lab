@@ -27,3 +27,11 @@ a real project), **killed** (the stop rule hit) or **open**.
 - Shared code moves into `kernel/` only once two experiments use it. Until then each experiment owns its code.
 
 MIT licensed.
+
+## Folded repos
+
+Three finished-or-running experiments moved in on 2026-12-06 (files only; full history stays in each archived source, see the `FOLDED-FROM.md` in each folder):
+
+- [plans](plans/): a small language for agent plans where every loop and tool call carries a budget the checker proves, from `Egoushka/plans`.
+- [joules](joules/): joules per command on an Apple Silicon Mac, no sudo, from `Egoushka/joules`.
+- [x402-webmcp-lab](x402-webmcp-lab/): an agent pays per call for a WebMCP tool with x402 (test chain only), from `Egoushka/x402-webmcp-lab`.

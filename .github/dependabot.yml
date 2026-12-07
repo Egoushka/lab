@@ -4,8 +4,11 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
-    cooldown:
-      default-days: 6
     groups:
       all:
         patterns: ["*"]
+  - package-ecosystem: gomod
+    directory: /experiments/01-agent-views/codeview
+    schedule: { interval: weekly }
+    cooldown: { default-days: 6 }
+    commit-message: { prefix: build }

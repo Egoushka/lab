@@ -1,0 +1,13 @@
+# README system (Egoushka/ci readme-kit): the banner and the promise line are drawn from this file.
+name = "lab"
+promise = "A public playground of small experiments, each with a question, a check, a stop rule and a cost, and an honest result when it ends."
+kind = "lab"
+tags = ["experiments", "Python", "Rust", "agents"]
+# Real output of `cargo run -- check examples/retry.plan` in plans/ on main.
+specimen = [
+  "$ plans check examples/retry.plan",
+  "examples/retry.plan: OK, proven within budget",
+  "  fetch        bound 5    budget 5",
+  "  log          bound 1    budget 1",
+  "  total cost   bound 21   budget 30",
+]

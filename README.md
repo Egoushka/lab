@@ -19,6 +19,18 @@ a real project), **killed** (the stop rule hit) or **open**.
 | 08 | [lint4sg](experiments/08-lint4sg/) | How many of lint4sg's findings on a working generator are worth acting on? | open |
 | 09 | [quotamax](experiments/09-quotamax/) | Does `quotamax trend` agree with subgate's numbers? | open (blocked) |
 
+## Install
+
+There is nothing to install and no release: clone it and open an experiment's README.
+
+```sh
+git clone https://github.com/Egoushka/lab.git && cd lab
+python3 joules/joules.py --help          # first run: the folded joules tool (the measuring needs an Apple Silicon Mac)
+(cd plans && cargo run -- check examples/retry.plan)   # the folded plans checker, Rust
+```
+
+Experiments 01-04 read a private manifest from the path you pass with `--data`; each README's **Run** section has the command. There is no `doctor` command here. For a bug report, name the folder, your OS and the tool versions.
+
 ## Rules
 
 - **No personal or employer data in git.** Experiments read private inputs from a path at run time and

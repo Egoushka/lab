@@ -1,11 +1,23 @@
-# lab
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/banner-dark.svg">
+  <img alt="lab: A public playground of small experiments, each with a question, a check, a stop rule and a cost, and an honest result when it ends." src=".github/readme/banner-light.svg" width="100%">
+</picture>
+
+<p>
+  <a href="LICENSE"><img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-5f5a51"></a>
+</p>
+
+A public playground of small experiments, each with a question, a check, a stop rule and a cost, and an honest result when it ends.
 
 A playground for experiments with code, agents and data, kept apart from my everyday tools on purpose:
 here it's fine for things to break.
 
 Every experiment is a folder in `experiments/` with a claim it tests, a result that counts as working,
 a result that stops it, and its cost. An experiment ends in one of three states: **kept** (it graduates into
-a real project), **killed** (the stop rule hit) or **open**.
+a real project), **killed** (the stop rule hit) or **open**. The banner shows real output:
+`plans check` proving a plan within budget (see [plans](plans/)).
+
+## Experiments
 
 | # | Experiment | Question | State |
 |---|---|---|---|
@@ -26,8 +38,6 @@ a real project), **killed** (the stop rule hit) or **open**.
 - **Numbers carry their source:** a script, a commit and the date of the run.
 - Shared code moves into `kernel/` only once two experiments use it. Until then each experiment owns its code.
 
-MIT licensed.
-
 ## Folded repos
 
 Three finished-or-running experiments moved in on 2026-12-06 (files only; full history stays in each archived source, see the `FOLDED-FROM.md` in each folder):
@@ -35,3 +45,12 @@ Three finished-or-running experiments moved in on 2026-12-06 (files only; full h
 - [plans](plans/): a small language for agent plans where every loop and tool call carries a budget the checker proves, from `Egoushka/plans`.
 - [joules](joules/): joules per command on an Apple Silicon Mac, no sudo, from `Egoushka/joules`.
 - [x402-webmcp-lab](x402-webmcp-lab/): an agent pays per call for a WebMCP tool with x402 (test chain only), from `Egoushka/x402-webmcp-lab`.
+
+## Help and feedback
+
+- **Something is wrong or a number does not reproduce:** [open an issue](https://github.com/Egoushka/lab/issues/new/choose) and name the experiment folder.
+- **A security problem:** use the repository's security policy (Security tab), not a public issue.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE). The folded projects keep their own `LICENSE` in their folders.

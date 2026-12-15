@@ -30,6 +30,8 @@ a real project), **killed** (the stop rule hit) or **open**. The banner shows re
 | 07 | [backup-verify](experiments/07-backup-verify/) | Does a restore-and-check plan fail loudly on a bad backup? | open |
 | 08 | [lint4sg](experiments/08-lint4sg/) | How many of lint4sg's findings on a working generator are worth acting on? | open |
 | 09 | [quotamax](experiments/09-quotamax/) | Does `quotamax trend` agree with subgate's numbers? | open (blocked) |
+| 10 | [wire](experiments/10-wire/) | What is the cheapest text form Claude reads between our agents without losing answers? | open |
+| 11 | [latent-mas](experiments/11-latent-mas/) | Does handing a KV cache between open-weight agents match text hand-off for half the tokens? | open (waits for a GPU) |
 
 ## Install
 

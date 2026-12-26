@@ -259,7 +259,7 @@ def from_event(e):
 
 def cmd_export(a):
     token = os.environ.get("CHARGEHAND_EVENTS_TOKEN") or Path(a.token_file).read_text().strip()
-    url = os.environ.get("CHARGEHAND_EVENTS_URL", "http://100.64.0.4:4300").rstrip("/")
+    url = (os.environ.get("CHARGEHAND_EVENTS_URL") or os.environ.get("CHARGEHAND_URL") or "http://127.0.0.1:4300").rstrip("/")
 
     def get(after):
         req = urllib.request.Request(f"{url}/v1/events?after={after}&limit=500", headers={"Authorization": f"Bearer {token}"})

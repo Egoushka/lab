@@ -33,7 +33,7 @@ Clone and run an experiment's README command. No release, no install beyond what
 
 ```sh
  git clone https://github.com/Egoushka/lab.git && cd lab
- (cd joules && python3 joules.py --help)
+ python3 joules/joules.py --help
  (cd plans && cargo run -- check examples/retry.plan)
 ```
 
@@ -52,6 +52,22 @@ examples/retry.plan: OK, proven within budget
 - Results end in one of three states: **kept**, **killed**, or **open**; every number names its source.
 - Shared code moves to `kernel/` only after two experiments use it.
 - Folded projects (`plans/`, `joules/`, `x402-webmcp-lab/`) and standalone experiments live side by side.
+
+## Experiments
+
+| # | Experiment | Question it tests |
+|---|---|---|
+| 01 | [agent-views](experiments/01-agent-views/) | Does a cut-down view of a structured file beat a token-cheap syntax (CSV, TOON) on correct answers per token? |
+| 02 | [picked-fields](experiments/02-picked-fields/) | When the agent chooses the fields itself, does the view still beat the whole file once both calls are counted? |
+| 03 | [vague-questions](experiments/03-vague-questions/) | Can the agent still pick the fields it needs when the question does not name them? |
+| 04 | [value-hints](experiments/04-value-hints/) | Does showing the pick the values of few-valued columns stop it missing the column an everyday word stands for? |
+| 05 | [skillgate](experiments/05-skillgate/) | Does `skillgate audit` say anything useful about a folder of agent skills? |
+| 06 | [agent-readiness](experiments/06-agent-readiness/) | On the same live site, does `@canonry/agent-readiness` find things levelset does not? |
+| 07 | [backup-verify](experiments/07-backup-verify/) | Does `backup-verify` turn "we have a backup" into a restore that fails loudly when the backup is bad? |
+| 08 | [lint4sg](experiments/08-lint4sg/) | What does lint4sg say about a source generator that works, and how many findings are worth acting on? |
+| 09 | [quotamax](experiments/09-quotamax/) | Does `quotamax trend` agree with the numbers subgate keeps? |
+| 10 | [wire](experiments/10-wire/) | What is the cheapest text form for messages between agents that Claude still reads without losing answers? |
+| 11 | [latent-mas](experiments/11-latent-mas/) | Does handing a KV cache between open-weight agents keep answers as good as handing over text, for at least half the tokens? |
 
 ## Measured claims
 
@@ -81,7 +97,7 @@ Not measured yet: Linux or Intel Mac support for joules (needs macmon, Apple Sil
 
 Each experiment is a folder with a README that states: the question, the check (how we know it works), the stop rule (when we end it), and the cost. The experiment runs, produces results, and finishes in one of three states. Shared code lives in `kernel/` only after two experiments use it. Until then, each experiment owns its code.
 
-Three folded repositories live under `plans/`, `joules/`, and `x402-webmcp-lab/`: they are complete projects moved into lab for convenience, with their history preserved in their original repos.
+Three folded repositories live under [plans](plans/), [joules](joules/) and [x402-webmcp-lab](x402-webmcp-lab/): they are complete projects moved into lab for convenience, with their history preserved in their original repos.
 
 ## Status
 

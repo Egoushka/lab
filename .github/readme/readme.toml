@@ -1,6 +1,7 @@
-# README system (Egoushka/ci readme-kit): the banner and the promise line are drawn from this file.
+# README system (Egoushka/ci readme-kit): the welcome picture's text, the promise line and the demo come from this file.
 name = "lab"
-promise = "A public playground of small experiments, each with a question, a check, a stop rule and a cost, and an honest result when it ends."
+promise = "A public notebook of small experiments with AI agents and code. Each one starts with a question, a check, a cost and the rule that ends it."
+welcome = "A greenhouse of ideas in pots. A grown one: 98 percent right after reading 14 percent of the file. A growing one says it is not measured yet. A new one starts with one question and a rule for giving up. Some grow, some get pulled out."
 kind = "lab"
 tags = ["experiments", "Python", "Rust", "agents"]
 # Real output of `cargo run -- check examples/retry.plan` in plans/ on main.

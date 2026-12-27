@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/banner-dark.svg">
-  <img alt="lab: A public playground of small experiments, each with a question, a check, a stop rule and a cost, and an honest result when it ends." src=".github/readme/banner-light.svg" width="100%">
+  <source media="(max-width: 600px)" srcset=".github/readme/welcome-phone.svg">
+  <img alt="A greenhouse of ideas in pots. A grown one: 98 percent right after reading 14 percent of the file. A growing one says it is not measured yet. A new one starts with one question and a rule for giving up. Some grow, some get pulled out." src=".github/readme/welcome.svg" width="100%">
 </picture>
 
 <p>
@@ -8,100 +8,101 @@
   <a href="LICENSE"><img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-5f5a51"></a>
 </p>
 
-A public playground of small experiments, each with a question, a check, a stop rule and a cost, and an honest result when it ends.
+A public notebook of small experiments with AI agents and code. Each one starts with a question, a check, a cost and the rule that ends it.
 
-<!-- readme:status:start -->
-**Research**. Question, check, stop rule and cost; results are recorded as they land.
-<!-- readme:status:end -->
+## Take an answer, or take the method
 
-## Why
+- **Spend fewer tokens on data you give an agent.** Showing a model only the fields a question needs used 14% of the tokens and lost no answers ([experiment 1](experiments/01-agent-views/results/2026-11-07-summary.md)). The [script](experiments/01-agent-views/bench.py) that measured it takes your own file.
+- **Skip what did not work.** A dense text format for messages between agents looked cheap and lost more than 5 points of accuracy on both models ([experiment 10](experiments/10-wire/)). Vague questions broke field picking ([experiment 3](experiments/03-vague-questions/results/2026-11-07-summary.md)). Both are written up with the same care as the wins.
+- **Know the most an agent plan can cost before it runs.** [plans](plans/) reads a plan, works out the highest number of calls and the highest cost, and refuses it if that is over budget.
+- **Find out if your backup restores.** [Experiment 7](experiments/07-backup-verify/) loads a good backup and two bad ones into a scratch database. The [script](experiments/07-backup-verify/run.sh) makes its own test data.
+- **Measure the energy of one command.** [joules](joules/) reads the power use of a Mac with Apple silicon, through [macmon](https://github.com/vladkens/macmon), around any command you give it.
 
-Running experiments with agents, code and data produces partial results, unclear costs and no reliable way to declare success or failure. Without a stop rule, experiments run forever or until the budget is gone. Without a check, you do not know if the result is real. lab gives each experiment a clear contract: here is what we are testing, here is how we know it works, here is when we stop, and here is what it costs.
+## Stop a plan before it costs anything
 
-## Who uses it
+An agent that calls paid tools in a loop is usually stopped after the money is gone. A `.plan` file names each tool, its cost and the budget:
 
-| Person | Job | Command |
+```
+tool search cost 2;
+tool fetch cost 5;
+tool summarize cost 3;
+
+budget { total 40; search 3; fetch 2; summarize 1; }
+```
+
+The checker proves the limit from the text of the plan. Try a good one and two bad ones:
+
+```sh
+cd plans
+cargo run --quiet -- check examples/research.plan
+cargo run --quiet -- check examples/bad/a_no_fuel.plan
+cargo run --quiet -- check examples/bad/d_total_cost.plan
+```
+
+```
+examples/research.plan: OK, proven within budget
+  fetch        bound 2    budget 2
+  search       bound 3    budget 3
+  summarize    bound 1    budget 1
+  total cost   bound 19   budget 40
+examples/bad/a_no_fuel.plan: REJECTED at line 6: `while` without `fuel`: the loop cannot be bounded
+examples/bad/d_total_cost.plan: REJECTED at line 8: budget exceeded: total cost may reach 120, budget allows 100
+```
+
+A rejected plan exits with code 1, so a script or a CI job can refuse it.
+
+## Every experiment so far
+
+| # | Question | What came out |
 |---|---|---|
-| Researcher | Run a token-efficiency experiment on structured data | `uv run experiments/01-agent-views/bench.py run --data ~/data/repos.toml --model haiku` |
-| Developer | Verify a backup restore fails on bad data | `experiments/07-backup-verify/run.sh` |
-| Engineer | Check a plan stays within budget before it runs | `(cd plans && cargo run -- check examples/retry.plan)` |
-| Operator | Measure energy cost of a command on Apple Silicon | `(cd joules && python3 joules.py run --pair-idle 6 --label sleep -- sleep 5)` |
+| [1](experiments/01-agent-views/) | Does a cut-down view of a file beat the whole file on right answers per token? | **Yes.** 14% of the tokens, answers as good or better |
+| [2](experiments/02-picked-fields/) | Does that still hold when the agent picks the fields itself? | **Open.** 24% of the tokens, but 58 right of 60 against 60; the check allows a gap of one |
+| [3](experiments/03-vague-questions/) | And when the question does not name the fields? | **Ended by its own rule.** 16.7 points behind the whole file |
+| [4](experiments/04-value-hints/) | Do hints about the values fix that? | **Open.** The right fields were picked 95% of the time, up from 85%; answers still 10 points behind |
+| [5](experiments/05-skillgate/) | Does `skillgate audit` say something useful about a folder of agent skills? | **Only with your own rules file** |
+| [6](experiments/06-agent-readiness/) | Does `agent-readiness` find things that [levelset](https://github.com/Egoushka/levelset) does not? | **Yes, and the other way round.** Use both |
+| [7](experiments/07-backup-verify/) | Does `backup-verify` fail when the backup is bad? | **Yes**, on both bad backups |
+| [8](experiments/08-lint4sg/) | Is lint4sg worth running on a C# source generator that works? | **Yes**, with four of its rules as warnings |
+| [9](experiments/09-quotamax/) | Does `quotamax trend` agree with another counter? | **Not measured yet.** There was nothing to compare with |
+| [10](experiments/10-wire/) | What is the cheapest text between agents that a model still reads well? | **Ended by its own rule.** The dense form lost answers |
+| [11](experiments/11-latent-mas/) | Can agents hand over memory in place of text? | **Not measured yet.** The code runs end to end on a small model |
+
+Numbers come from the dated result file in each folder. The models and sample sizes are named there; most runs are small, 60 answers per setting.
 
 ## Quickstart
 
-Clone and run an experiment's README command. No release, no install beyond what each experiment needs.
+You need git, Python 3 and, for `plans`, Rust. Nothing to install.
 
 ```sh
- git clone https://github.com/Egoushka/lab.git && cd lab
- python3 joules/joules.py --help
- (cd plans && cargo run -- check examples/retry.plan)
-```
-
-Output of `cargo run -- check examples/retry.plan` (from plans/README.md lines 44-51):
-
-```
-examples/retry.plan: OK, proven within budget
-  fetch        bound 5    budget 5
-  log          bound 1    budget 1
-  total cost   bound 21   budget 30
+git clone --depth 1 https://github.com/Egoushka/lab
+cd lab
+python3 joules/joules.py --help
+(cd plans && cargo run --quiet -- check examples/retry.plan)
 ```
 
 ## What it does
 
-- Each experiment is a folder with a README that states its question, its check, its stop rule and its cost.
-- Results end in one of three states: **kept**, **killed**, or **open**; every number names its source.
-- Shared code moves to `kernel/` only after two experiments use it.
-- Folded projects (`plans/`, `joules/`, `x402-webmcp-lab/`) and standalone experiments live side by side.
+Each experiment is a folder. Its README is written before the run and holds four things: the question, the check that would count as a yes, the rule that ends it, and the cost. Then the script runs, and the result goes into a dated file next to it, with the command. The verdict follows from the rules set before the run, which is how number 3 ended itself.
 
-## Experiments
+To run your own: copy a folder, change the four things, run it, write down what came out. [CONTRIBUTING](.github/CONTRIBUTING.md) has the rules.
 
-| # | Experiment | Question it tests |
-|---|---|---|
-| 01 | [agent-views](experiments/01-agent-views/) | Does a cut-down view of a structured file beat a token-cheap syntax (CSV, TOON) on correct answers per token? |
-| 02 | [picked-fields](experiments/02-picked-fields/) | When the agent chooses the fields itself, does the view still beat the whole file once both calls are counted? |
-| 03 | [vague-questions](experiments/03-vague-questions/) | Can the agent still pick the fields it needs when the question does not name them? |
-| 04 | [value-hints](experiments/04-value-hints/) | Does showing the pick the values of few-valued columns stop it missing the column an everyday word stands for? |
-| 05 | [skillgate](experiments/05-skillgate/) | Does `skillgate audit` say anything useful about a folder of agent skills? |
-| 06 | [agent-readiness](experiments/06-agent-readiness/) | On the same live site, does `@canonry/agent-readiness` find things levelset does not? |
-| 07 | [backup-verify](experiments/07-backup-verify/) | Does `backup-verify` turn "we have a backup" into a restore that fails loudly when the backup is bad? |
-| 08 | [lint4sg](experiments/08-lint4sg/) | What does lint4sg say about a source generator that works, and how many findings are worth acting on? |
-| 09 | [quotamax](experiments/09-quotamax/) | Does `quotamax trend` agree with the numbers subgate keeps? |
-| 10 | [wire](experiments/10-wire/) | What is the cheapest text form for messages between agents that Claude still reads without losing answers? |
-| 11 | [latent-mas](experiments/11-latent-mas/) | Does handing a KV cache between open-weight agents keep answers as good as handing over text, for at least half the tokens? |
-
-## Measured claims
-
-| Claim | Command or file | Date | Reproduced |
-|---|---|---|---|
-| plans checker proves bounds on 7 good plans and rejects 5 bad ones | `cargo test` in plans/ | not measured yet (run `cd plans && cargo test`) | no |
-| plans checker: retry.plan bound 21 cost, 5 fetch calls | `cargo run -- check examples/retry.plan` | not measured yet (run `cd plans && cargo run -- check examples/retry.plan`) | no |
-| agent-views: view uses 14% of toml tokens, 98% accuracy on Haiku | experiments/01-agent-views/results/2026-11-07-summary.md | 2026-11-07 | yes |
-| backup-verify: good backup passes, bad backups fail loudly | experiments/07-backup-verify/results/2026-11-15.md | 2026-11-15 | yes |
-| x402-webmcp-lab: 25/25 tool calls succeed, 0 failures in 100 timed calls | x402-webmcp-lab/results.json, `npm test` | 2026-11-11 | yes |
-| x402-webmcp-lab: tool call to result p50 261.9 ms on 200 ms blocks | x402-webmcp-lab/results.json | 2026-11-11 | yes |
-| codeview: view keeps ≤55% tokens, 100% symbol recall on 5 repos | experiments/01-agent-views/README.md lines 88-95 | 2026-11-11 | yes |
-
-Not measured yet: Linux or Intel Mac support for joules (needs macmon, Apple Silicon only); per-process energy attribution; powermetrics cross-check; repeatability within 10% for joules measurements.
+Three larger pieces live here with their own READMEs: [plans](plans/), [joules](joules/), and [x402-webmcp-lab](x402-webmcp-lab/), a web page whose tools an agent pays for on a local test chain.
 
 ## What it does not do
 
-- Does not run experiments automatically; each folder's README has its own run command.
-- Does not store private inputs or raw model answers; experiments read private data from paths at run time and commit only aggregate results.
-- Does not deploy or release; this is a playground, not a product.
-- joules: does not work on Linux or Intel Macs (macmon limitation).
-- joules: does not attribute energy per process (measures whole SoC).
-- plans: does not call real tools; only checks and runs with fake tools.
-- x402-webmcp-lab: does not use real funds or public chains (local ganache only).
+- Nothing runs by itself. Each folder has its own command.
+- Some experiments read private files, so you need your own data to repeat them. Only totals are published.
+- `joules` works on Apple silicon only and measures the whole chip, not one process.
+- `plans` checks a plan and runs it with stand-in tools. It does not call real ones.
 
-## How it works
+## Where it is going
 
-Each experiment is a folder with a README that states: the question, the check (how we know it works), the stop rule (when we end it), and the cost. The experiment runs, produces results, and finishes in one of three states. Shared code lives in `kernel/` only after two experiments use it. Until then, each experiment owns its code.
-
-Three folded repositories live under [plans](plans/), [joules](joules/) and [x402-webmcp-lab](x402-webmcp-lab/): they are complete projects moved into lab for convenience, with their history preserved in their original repos.
-
-## Status
-
-Experiments are added and updated regularly. The latest change: 2026-12-19.
+| | State | Source |
+|---|---|---|
+| Plans with a proven upper cost | Works today | [plans](plans/) |
+| `plans` reads a real server's list of tools, so a plan can name them | Planned, once a project needs it | [plans roadmap](plans/README.md#roadmap) |
+| Memory handed between agents, measured for accuracy | Planned: needs a run on a graphics card | [experiment 11](experiments/11-latent-mas/) |
+| Does a model answer as well from a short view of code as from the whole file? | Planned | [experiment 1](experiments/01-agent-views/), last verdict |
 
 ## Help and feedback
 

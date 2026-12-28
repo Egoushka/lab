@@ -32,7 +32,7 @@ tar -xzf "$HOME/archive.tar.gz" -C "$HOME/src" --strip-components=1
 cd "$HOME/src"
 
 step "README names the clone line and a licence"
-grep -q "git clone https://github.com/$repo" README.md || die "README has no 'git clone https://github.com/$repo' line"
+grep -Eq "git clone (--[a-z-]+(=| )([0-9]+ )?)*https://github.com/$repo" README.md || die "README has no 'git clone https://github.com/$repo' line"
 [[ -f LICENSE ]] || die "no LICENSE"
 
 step "every relative Markdown link resolves"
